@@ -4,24 +4,33 @@ import useWindowStore from "#store/window";
 import { useGSAP } from "@gsap/react";
 import clsx from "clsx";
 import { Draggable } from "gsap/Draggable";
+import { useRef } from "react";
 
 const projects = locations.work?.children ?? [];
 
 const Home = () => {
     const { setActiveLocation } = useLocationStore();
     const { openWindow } = useWindowStore();
+    const homeRef = useRef(null);
 
     const handleOpenProjectFinder = (project) => {
         setActiveLocation(project);
         openWindow("finder");
     };
 
-    useGSAP(() => {
-        Draggable.create(".folder");
-    }, []);
+    useGSAP(
+        () => {
+            Draggable.create(".folder", {
+                onPressInit() {
+                    this.applyBounds(this.target.closest("main"));
+                },
+            });
+        },
+        { scope: homeRef },
+    );
 
     return (
-        <section id="home">
+        <section ref={homeRef} id="home">
             <ul>
                 {projects.map((project) => (
                     <li

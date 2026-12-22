@@ -15,8 +15,8 @@ import {
 
 const Safari = () => {
     return (
-        <>
-            <div id="window-header">
+        <div className="flex h-full flex-col">
+            <div id="window-header" className="shrink-0">
                 <WindowControls target="safari" />
 
                 <PanelLeft className="ml-10 icon" />
@@ -26,16 +26,16 @@ const Safari = () => {
                     <ChevronRight className="icon" />
                 </div>
 
-                <div className="flex-1 flex-center gap-3">
+                <div className="mx-2 min-w-0 flex-1 flex-center gap-3">
                     <ShieldHalf className="icon" />
 
-                    <div className="search">
+                    <div className="search glass-capsule" data-clickable="true">
                         <Search className="icon" />
 
                         <input
                             type="text"
                             placeholder="Search or enter website name"
-                            className="flex-1"
+                            className="min-w-0 flex-1"
                         />
                     </div>
                 </div>
@@ -46,33 +46,43 @@ const Safari = () => {
                     <Copy className="icon" />
                 </div>
             </div>
-            <div className="blog">
-                <h2>My Developer Blog</h2>
+            <div className="win-body">
+                <div className="win-panel flex-1" data-glass-reflection>
+                    <div className="glass-rim" aria-hidden="true" />
 
-                <div className="space-y-8">
-                    {blogPosts.map(({ id, image, title, date, link }) => (
-                        <div key={id} className="blog-post">
-                            <div className="col-span-2">
-                                {" "}
-                                <img src={image} alt={title} />
-                            </div>
-                            <div className="content">
-                                <p>{date}</p>
-                                <h3>{title}</h3>
-                                <a
-                                    href={link}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    Check out the full post
-                                    <MoveRight className="icon-hover" />
-                                </a>
+                    <div className="min-h-0 flex-1 overflow-y-auto">
+                        <div className="blog">
+                            <h2>My Developer Blog</h2>
+
+                            <div className="space-y-4">
+                                {blogPosts.map(
+                                    ({ id, image, title, date, link }) => (
+                                        <div key={id} className="blog-post">
+                                            <div className="col-span-2">
+                                                {" "}
+                                                <img src={image} alt={title} />
+                                            </div>
+                                            <div className="content">
+                                                <h3>{title}</h3>
+                                                <p>{date}</p>
+                                                <a
+                                                    href={link}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                >
+                                                    Read article
+                                                    <MoveRight className="icon-hover" />
+                                                </a>
+                                            </div>
+                                        </div>
+                                    ),
+                                )}
                             </div>
                         </div>
-                    ))}
+                    </div>
                 </div>
             </div>
-        </>
+        </div>
     );
 };
 

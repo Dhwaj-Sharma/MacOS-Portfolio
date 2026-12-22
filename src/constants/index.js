@@ -67,6 +67,27 @@ const dockApps = [
         canOpen: true,
     },
     {
+        id: "resume",
+        name: "Resume.pdf",
+        icon: "pdf.png",
+        canOpen: true,
+        showWhenOpen: true,
+    },
+    {
+        id: "txtfile",
+        name: "Text Preview",
+        icon: "txt.png",
+        canOpen: true,
+        showWhenOpen: true,
+    },
+    {
+        id: "imgfile",
+        name: "Image Preview",
+        icon: "image.png",
+        canOpen: true,
+        showWhenOpen: true,
+    },
+    {
         id: "trash",
         name: "Archive", // was "Trash"
         icon: "trash.png",
@@ -488,14 +509,62 @@ export const locations = {
 const INITIAL_Z_INDEX = 1000;
 
 const WINDOW_CONFIG = {
-    finder: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
-    contact: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
-    resume: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
-    safari: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
-    photos: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
-    terminal: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
-    txtfile: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
-    imgfile: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
+    finder: {
+        isOpen: false,
+        isMinimized: false,
+        isMaximized: false,
+        zIndex: INITIAL_Z_INDEX,
+        data: null,
+    },
+    contact: {
+        isOpen: false,
+        isMinimized: false,
+        isMaximized: false,
+        zIndex: INITIAL_Z_INDEX,
+        data: null,
+    },
+    resume: {
+        isOpen: false,
+        isMinimized: false,
+        isMaximized: false,
+        zIndex: INITIAL_Z_INDEX,
+        data: null,
+    },
+    safari: {
+        isOpen: false,
+        isMinimized: false,
+        isMaximized: false,
+        zIndex: INITIAL_Z_INDEX,
+        data: null,
+    },
+    photos: {
+        isOpen: false,
+        isMinimized: false,
+        isMaximized: false,
+        zIndex: INITIAL_Z_INDEX,
+        data: null,
+    },
+    terminal: {
+        isOpen: false,
+        isMinimized: false,
+        isMaximized: false,
+        zIndex: INITIAL_Z_INDEX,
+        data: null,
+    },
+    txtfile: {
+        isOpen: false,
+        isMinimized: false,
+        isMaximized: false,
+        zIndex: INITIAL_Z_INDEX,
+        data: null,
+    },
+    imgfile: {
+        isOpen: false,
+        isMinimized: false,
+        isMaximized: false,
+        zIndex: INITIAL_Z_INDEX,
+        data: null,
+    },
 };
 
 export { INITIAL_Z_INDEX, WINDOW_CONFIG };

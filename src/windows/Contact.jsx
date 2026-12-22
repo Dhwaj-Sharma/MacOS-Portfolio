@@ -4,43 +4,53 @@ import windowWrapper from "#hoc/windowWrapper";
 
 const Contact = () => {
     return (
-        <>
-            <div id="window-header">
+        <div className="flex h-full flex-col">
+            <div id="window-header" className="shrink-0">
                 <WindowControls target="contact" />
                 <h2>Contact Me</h2>
             </div>
 
-            <div className="p-5 space-y-5">
-                <img
-                    src="/images/adrian.jpg"
-                    alt="Dhwaj"
-                    className="w-20 rounded-full"
-                />
+            <div className="win-body">
+                <div className="win-panel flex-1" data-glass-reflection>
+                    <div className="glass-rim" aria-hidden="true" />
 
-                <h3>Let's Connect</h3>
-                <p>
-                    Got an Idea? A bug to squash? Or just wanna talk tech? I'm
-                    in.
-                </p>
-                <p>dhwajsharma2204@gmail.com</p>
+                    <div className="min-h-0 flex-1 overflow-y-auto p-5 space-y-5">
+                        <img
+                            src="/images/adrian.jpg"
+                            alt="Dhwaj"
+                            className="w-20 rounded-full"
+                        />
 
-                <ul>
-                    {socials.map(({ id, bg, link, icon, text }) => (
-                        <li key={id} style={{ backgroundColor: bg }}>
-                            <a
-                                href={link}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                title={text}
-                            >
-                                <img src={icon} alt={text} className="size-5" />
-                                <p>{text}</p>
-                            </a>
-                        </li>
-                    ))}
-                </ul>
+                        <h3>Let's Connect</h3>
+                        <p>
+                            Got an Idea? A bug to squash? Or just wanna talk
+                            tech? I'm in.
+                        </p>
+                        <p>dhwajsharma2204@gmail.com</p>
+
+                        <ul>
+                            {socials.map(({ id, bg, link, icon, text }) => (
+                                <li key={id} style={{ backgroundColor: bg }}>
+                                    <a
+                                        href={link}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        title={text}
+                                    >
+                                        <img
+                                            src={icon}
+                                            alt={text}
+                                            className="size-5"
+                                        />
+                                        <p>{text}</p>
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </div>
             </div>
-        </>
+        </div>
     );
 };
 

@@ -3,7 +3,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 
 const FONT_WEIGHTS = {
-    subtitle: { min: 100, max: 400, default: 100 },
+    subtitle: { min: 300, max: 500, default: 300 },
     title: { min: 400, max: 800, default: 400 },
 };
 
@@ -77,12 +77,15 @@ const Welcome = () => {
             <p ref={subtitleRef}>
                 {renderText(
                     "Hey, I'm Dhwaj! Welcome to my",
-                    "text-3xl font-georama",
-                    100,
+                    "text-black text-3xl font-georama",
+                    300,
                 )}
             </p>
             <h1 ref={titleRef} className="mt-7">
-                {renderText("Portfolio", "text-9xl italic font-georama")}
+                {renderText(
+                    "Portfolio",
+                    "text-black text-9xl italic font-georama",
+                )}
             </h1>
             <div className="small-screen">
                 <p>

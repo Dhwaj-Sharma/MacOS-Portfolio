@@ -10,24 +10,25 @@ const Image = () => {
 
     const { name, imageUrl } = data;
     return (
-        <>
-            <div id="window-header">
+        <div className="flex h-full flex-col">
+            <div id="window-header" className="shrink-0">
                 <WindowControls target="imgfile" />
                 <h2>{name}</h2>
             </div>
 
-            <div className="p-5 bg-white">
-                {imageUrl ? (
-                    <div className="w-full">
+            <div className="win-body">
+                <div className="win-panel flex-1 p-5" data-glass-reflection>
+                    <div className="glass-rim" aria-hidden="true" />
+                    {imageUrl ? (
                         <img
                             src={imageUrl}
                             alt={name}
-                            className="w-full h-auto max-h-[70vh] object-contain rounded"
+                            className="min-h-0 h-full w-full max-h-[70vh] object-contain rounded"
                         />
-                    </div>
-                ) : null}
+                    ) : null}
+                </div>
             </div>
-        </>
+        </div>
     );
 };
 

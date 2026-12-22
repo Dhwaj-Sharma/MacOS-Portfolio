@@ -1,13 +1,22 @@
 import useWindowStore from "#store/window";
+import { X, Minus, Plus } from "lucide-react";
 
 const WindowControls = ({ target }) => {
-    const { closeWindow } = useWindowStore();
+    const { closeWindow, minimizeWindow, toggleMaximize } = useWindowStore();
 
     return (
-        <div id="window-controls">
-            <div className="close" onClick={() => closeWindow(target)} />
-            <div className="minimize" />
-            <div className="maximize" />
+        <div id="window-controls" data-clickable="true">
+            <div className="close" onClick={() => closeWindow(target)}>
+                <X />
+            </div>
+
+            <div className="minimize" onClick={() => minimizeWindow(target)}>
+                <Minus />
+            </div>
+
+            <div className="maximize" onClick={() => toggleMaximize(target)}>
+                <Plus />
+            </div>
         </div>
     );
 };
