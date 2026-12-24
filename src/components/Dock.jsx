@@ -155,7 +155,7 @@ const Dock = () => {
     };
 
     return (
-        <section id="dock">
+        <section id="dock" className="desktop-dock">
             <div ref={dockRef} className="dock-container">
                 <div
                     ref={glassRef}

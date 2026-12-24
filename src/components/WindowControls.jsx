@@ -5,7 +5,7 @@ const WindowControls = ({ target }) => {
     const { closeWindow, minimizeWindow, toggleMaximize } = useWindowStore();
 
     return (
-        <div id="window-controls" data-clickable="true">
+        <div className="window-controls" data-clickable="true">
             <div className="close" onClick={() => closeWindow(target)}>
                 <X />
             </div>

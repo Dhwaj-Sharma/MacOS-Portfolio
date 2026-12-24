@@ -30,7 +30,7 @@ const Home = () => {
     );
 
     return (
-        <section ref={homeRef} id="home">
+        <section ref={homeRef} id="home" className="desktop-home">
             <ul>
                 {projects.map((project) => (
                     <li

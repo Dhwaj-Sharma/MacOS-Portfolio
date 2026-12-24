@@ -3,13 +3,15 @@ import { navIcons, navLinks } from "../constants";
 import dayjs from "dayjs";
 import { useEffect, useRef, useState } from "react";
 import GlassLens from "./GlassLens";
+import ThemeToggle from "./ThemeToggle";
 
 const getClockText = () => dayjs().format("ddd MMM D h:mm A");
 
-const Navbar = () => {
+const Navbar = ({ isDark, onToggle }) => {
     const { openWindow, nextZIndex } = useWindowStore();
     const navRef = useRef(null);
     const pillRef = useRef(null);
+    const toggleSlotRef = useRef(null);
     const [clockText, setClockText] = useState(getClockText);
 
     useEffect(() => {
@@ -85,11 +87,23 @@ const Navbar = () => {
                                 <img src={img} alt="" />
                             </li>
                         ))}
+                        <li
+                            ref={toggleSlotRef}
+                            className="size-6 shrink-0"
+                            aria-hidden="true"
+                        />
                     </ul>
                     <span className="nav-divider" aria-hidden="true" />
                     <time className="n-clock">{clockText}</time>
                 </div>
             </nav>
+
+            <ThemeToggle
+                isDark={isDark}
+                onToggle={onToggle}
+                slotRef={toggleSlotRef}
+                zIndex={nextZIndex + 1}
+            />
 
             <GlassLens surfaceRef={navRef} filterId="macos-liquid-lens" />
         </>

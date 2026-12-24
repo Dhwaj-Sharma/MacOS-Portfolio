@@ -5,12 +5,14 @@ import { immer } from "zustand/middleware/immer";
 const useWindowStore = create(
     immer((set) => ({
         windows: WINDOW_CONFIG,
+        requestedWindows: {},
         nextZIndex: INITIAL_Z_INDEX + 1,
 
         openWindow: (windowKey, data = null) =>
             set((state) => {
                 const win = state.windows[windowKey];
                 if (!win) return; // If windowKey is invalid, do nothing
+                state.requestedWindows[windowKey] = true;
                 win.isOpen = true;
                 win.isMinimized = false;
                 win.zIndex = state.nextZIndex;

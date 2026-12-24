@@ -73,19 +73,16 @@ const Welcome = () => {
     }, []);
 
     return (
-        <section id="welcome">
+        <section id="welcome" className="desktop-welcome">
             <p ref={subtitleRef}>
                 {renderText(
                     "Hey, I'm Dhwaj! Welcome to my",
-                    "text-black text-3xl font-georama",
+                    "text-3xl font-georama",
                     300,
                 )}
             </p>
             <h1 ref={titleRef} className="mt-7">
-                {renderText(
-                    "Portfolio",
-                    "text-black text-9xl italic font-georama",
-                )}
+                {renderText("Portfolio", "text-9xl italic font-georama")}
             </h1>
             <div className="small-screen">
                 <p>

@@ -16,7 +16,7 @@ import {
 const Safari = () => {
     return (
         <div className="flex h-full flex-col">
-            <div id="window-header" className="shrink-0">
+            <div className="window-header shrink-0">
                 <WindowControls target="safari" />
 
                 <PanelLeft className="ml-10 icon" />

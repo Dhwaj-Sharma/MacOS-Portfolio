@@ -2,7 +2,7 @@ import GlassLens from "#components/GlassLens";
 import useWindowStore from "#store/window";
 import gsap from "gsap";
 import { Draggable } from "gsap/Draggable";
-import { useLayoutEffect, useRef } from "react";
+import { memo, useLayoutEffect, useRef, useState } from "react";
 
 const resizeHandles = [
     { edge: "n", position: "inset-x-3 top-0 h-1.5 cursor-ns-resize" },
@@ -22,6 +22,7 @@ const windowWrapper = (Component, windowKey) => {
         const ref = useRef(null);
         const glassRef = useRef(null);
         const uiRef = useRef(null);
+        const [hasOpened, setHasOpened] = useState(false);
 
         const resizeStart = useRef(null);
 
@@ -96,6 +97,7 @@ const windowWrapper = (Component, windowKey) => {
                     scale: 1,
                     duration: 0.4,
                     ease: "power3.out",
+                    onComplete: () => setHasOpened(true),
                 },
             );
 
@@ -106,7 +108,7 @@ const windowWrapper = (Component, windowKey) => {
             const el = ref.current;
             if (!el || !isOpen) return;
 
-            const header = el.querySelector("#window-header");
+            const header = el.querySelector(".window-header");
             if (!header) return;
 
             const [instance] = Draggable.create(el, {
@@ -180,7 +182,7 @@ const windowWrapper = (Component, windowKey) => {
                 ref={ref}
                 onPointerDownCapture={() => focusWindow(windowKey)}
                 style={{ zIndex }}
-                className="absolute glass-window"
+                className={`absolute glass-window window-${windowKey}`}
             >
                 <div
                     ref={glassRef}
@@ -191,7 +193,7 @@ const windowWrapper = (Component, windowKey) => {
                 </div>
 
                 <div ref={uiRef} className="win-ui-surface">
-                    <Component {...props} />
+                    <Component {...props} hasOpened={hasOpened} />
                 </div>
 
                 <GlassLens
@@ -217,7 +219,7 @@ const windowWrapper = (Component, windowKey) => {
 
     Wrapped.displayName = `WindowWrapper(${Component.displayName || Component.Name || "Component"})`;
 
-    return Wrapped;
+    return memo(Wrapped);
 };
 
 export default windowWrapper;

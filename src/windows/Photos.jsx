@@ -8,7 +8,7 @@ const Photos = () => {
     const { openWindow } = useWindowStore();
     return (
         <div className="flex h-full flex-col">
-            <div id="window-header" className="shrink-0">
+            <div className="window-header shrink-0">
                 <WindowControls target="photos" />
 
                 <div className="w-full flex justify-end items-center gap-3">

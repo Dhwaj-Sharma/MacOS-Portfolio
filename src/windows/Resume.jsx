@@ -2,16 +2,43 @@ import { WindowControls } from "#components";
 import windowWrapper from "#hoc/windowWrapper";
 import { Download } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { Document, Page, pdfjs } from "react-pdf";
-import "react-pdf/dist/Page/AnnotationLayer.css";
-import "react-pdf/dist/Page/TextLayer.css";
-pdfjs.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
 
 const PDF_RENDER_WIDTH = 1152;
 
-const Resume = () => {
+const Resume = ({ hasOpened }) => {
     const contentRef = useRef(null);
     const [pageWidth, setPageWidth] = useState();
+
+    const [viewer, setViewer] = useState(null);
+    const [status, setStatus] = useState("loading");
+
+    useEffect(() => {
+        let active = true;
+
+        const loadResume = async () => {
+            try {
+                const [module, response] = await Promise.all([
+                    import("./ResumeViewer"),
+                    fetch("/files/resume.pdf"),
+                ]);
+
+                if (!response.ok) throw new Error("Resume download failed");
+
+                const file = await response.blob();
+
+                if (active) setViewer({ Component: module.default, file });
+            } catch (error) {
+                console.error("Resume failed to load", error);
+                if (active) setStatus("error");
+            }
+        };
+
+        loadResume();
+
+        return () => {
+            active = false;
+        };
+    }, []);
 
     useEffect(() => {
         const content = contentRef.current;
@@ -29,7 +56,7 @@ const Resume = () => {
 
     return (
         <div className="flex h-full flex-col">
-            <div id="window-header" className="shrink-0">
+            <div className="window-header shrink-0">
                 <WindowControls target="resume" />
                 <h2>Resume.pdf</h2>
 
@@ -52,18 +79,37 @@ const Resume = () => {
                         className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto"
                     >
                         <div
+                            className="relative"
                             style={{
+                                width: PDF_RENDER_WIDTH,
                                 zoom: (pageWidth ?? 576) / PDF_RENDER_WIDTH,
                             }}
                         >
-                            <Document file="files/resume.pdf">
-                                <Page
-                                    pageNumber={1}
-                                    width={PDF_RENDER_WIDTH}
-                                    renderTextLayer
-                                    renderAnnotationLayer
+                            {status === "loading" && (
+                                <img
+                                    src="/images/resume-preview.webp"
+                                    alt="Loading résumé"
+                                    width={306}
+                                    height={396}
+                                    className="absolute inset-0 z-10 w-full pointer-events-none"
                                 />
-                            </Document>
+                            )}
+
+                            {status === "error" && (
+                                <p role="alert">
+                                    Couldn’t display the résumé. Use the
+                                    download button above.
+                                </p>
+                            )}
+
+                            {viewer && status !== "error" && (
+                                <viewer.Component
+                                    file={viewer.file}
+                                    width={PDF_RENDER_WIDTH}
+                                    onReady={() => setStatus("ready")}
+                                    onError={() => setStatus("error")}
+                                />
+                            )}
                         </div>
                     </div>
                 </div>

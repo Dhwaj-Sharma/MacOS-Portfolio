@@ -181,7 +181,7 @@ const Finder = () => {
 
     return (
         <>
-            <div id="window-header" className="shrink-0">
+            <div className="window-header shrink-0">
                 <WindowControls target="finder" />
                 <div
                     className={clsx(

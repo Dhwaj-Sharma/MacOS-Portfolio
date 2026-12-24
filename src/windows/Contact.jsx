@@ -5,7 +5,7 @@ import windowWrapper from "#hoc/windowWrapper";
 const Contact = () => {
     return (
         <div className="flex h-full flex-col">
-            <div id="window-header" className="shrink-0">
+            <div className="window-header shrink-0">
                 <WindowControls target="contact" />
                 <h2>Contact Me</h2>
             </div>

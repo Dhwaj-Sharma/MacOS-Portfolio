@@ -121,7 +121,7 @@ const Text = () => {
 
     return (
         <div className="flex h-full flex-col">
-            <div className="shrink-0" id="window-header">
+            <div className="window-header shrink-0">
                 <WindowControls target="txtfile" />
                 <h2>{name}</h2>
             </div>
@@ -150,7 +150,7 @@ const Text = () => {
                         <div className="relative">
                             <div
                                 ref={editorRef}
-                                className="min-h-6 space-y-3 leading-relaxed text-base text-gray-800 whitespace-pre-wrap wrap-anywhere outline-hidden"
+                                className="min-h-6 space-y-3 leading-relaxed text-base whitespace-pre-wrap wrap-anywhere outline-hidden"
                                 contentEditable="plaintext-only"
                                 role="textbox"
                                 aria-label="File contents"

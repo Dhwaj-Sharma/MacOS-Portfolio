@@ -6,7 +6,7 @@ import { WindowControls } from "#components";
 const Terminal = () => {
     return (
         <div className="flex h-full flex-col">
-            <div id="window-header" className="shrink-0">
+            <div className="window-header shrink-0">
                 <WindowControls target="terminal" />
                 <h2>Tech Stack</h2>
             </div>
@@ -49,8 +49,8 @@ const Terminal = () => {
                                 {techStack.length} loaded successfully (100%)
                             </p>
 
-                            <p className="text-black">
-                                <Flag size={15} fill="black" />
+                            <p className="render-time">
+                                <Flag size={15} fill="currentColor" />
                                 Render time: 59ms
                             </p>
                         </div>

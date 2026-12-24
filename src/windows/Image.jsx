@@ -11,7 +11,7 @@ const Image = () => {
     const { name, imageUrl } = data;
     return (
         <div className="flex h-full flex-col">
-            <div id="window-header" className="shrink-0">
+            <div className="window-header shrink-0">
                 <WindowControls target="imgfile" />
                 <h2>{name}</h2>
             </div>

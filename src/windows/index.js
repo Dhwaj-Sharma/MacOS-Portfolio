@@ -1,10 +1,12 @@
-import Terminal from "#windows/Terminal.jsx";
-import Safari from "./Safari";
-import Resume from "./Resume";
-import Finder from "./Finder";
-import Text from "./Text";
-import Image from "./Image";
-import Contact from "./Contact";
-import Photos from "./Photos";
+const windowComponents = {
+    terminal: () => import("./Terminal"),
+    safari: () => import("./Safari"),
+    resume: () => import("./Resume"),
+    finder: () => import("./Finder"),
+    txtfile: () => import("./Text"),
+    imgfile: () => import("./Image"),
+    contact: () => import("./Contact"),
+    photos: () => import("./Photos"),
+};
 
-export { Terminal, Safari, Resume, Finder, Text, Image, Contact, Photos };
+export default windowComponents;
