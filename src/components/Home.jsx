@@ -6,15 +6,17 @@ import clsx from "clsx";
 import { Draggable } from "gsap/Draggable";
 import { useRef } from "react";
 
-const projects = locations.work?.children ?? [];
+const desktopItems = [...locations.work.children, locations.resume.children[0]];
 
 const Home = () => {
     const { setActiveLocation } = useLocationStore();
     const { openWindow } = useWindowStore();
     const homeRef = useRef(null);
 
-    const handleOpenProjectFinder = (project) => {
-        setActiveLocation(project);
+    const handleOpenItem = (item) => {
+        if (item.fileType === "pdf") return openWindow("resume");
+
+        setActiveLocation(item);
         openWindow("finder");
     };
 
@@ -32,14 +34,14 @@ const Home = () => {
     return (
         <section ref={homeRef} id="home" className="desktop-home">
             <ul>
-                {projects.map((project) => (
+                {desktopItems.map((item) => (
                     <li
-                        key={project.id}
-                        className={clsx("group folder", project.windowPosition)}
-                        onClick={() => handleOpenProjectFinder(project)}
+                        key={item.id}
+                        className={clsx("group folder", item.windowPosition)}
+                        onClick={() => handleOpenItem(item)}
                     >
-                        <img src="/images/folder.png" alt={project.name} />
-                        <p>{project.name}</p>
+                        <img src={item.icon} alt={item.name} />
+                        <p>{item.name}</p>
                     </li>
                 ))}
             </ul>

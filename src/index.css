@@ -1285,10 +1285,10 @@ body {
 
         ul {
             li {
-                @apply absolute z-0 select-none flex items-center flex-col;
+                @apply absolute z-0 flex w-40 select-none flex-col items-center;
 
                 img {
-                    @apply group-hover:bg-gray-950/15 p-1 rounded-md transition-colors;
+                    @apply w-[72px] h-[68px] object-contain group-hover:bg-gray-950/15 p-1 rounded-md transition-colors;
                 }
 
                 p {

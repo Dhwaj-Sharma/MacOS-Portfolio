@@ -39,13 +39,13 @@ const Photos = () => {
 
                     <div className="gallery min-h-0 overflow-y-auto">
                         <ul>
-                            {gallery.map(({ id, img }) => (
+                            {gallery.map(({ id, img, name }) => (
                                 <li
                                     key={id}
                                     onClick={() =>
                                         openWindow("imgfile", {
                                             id,
-                                            name: "Gallery Image",
+                                            name,
                                             icon: "/images/image.png",
                                             kind: "file",
                                             fileType: "img",
@@ -53,10 +53,7 @@ const Photos = () => {
                                         })
                                     }
                                 >
-                                    <img
-                                        src={img}
-                                        alt={`Gallery image ${id}`}
-                                    />
+                                    <img src={img} alt={name} />
                                 </li>
                             ))}
                         </ul>

@@ -16,17 +16,23 @@ const Contact = () => {
 
                     <div className="min-h-0 flex-1 overflow-y-auto p-5 space-y-5">
                         <img
-                            src="/images/adrian.jpg"
-                            alt="Dhwaj"
+                            src="/images/Dhwaj.webp"
+                            alt="Dhwaj Sharma"
                             className="w-20 rounded-full"
                         />
 
-                        <h3>Let's Connect</h3>
+                        <h3>Let’s connect 👋</h3>
                         <p>
-                            Got an Idea? A bug to squash? Or just wanna talk
-                            tech? I'm in.
+                            I’m based in Bhopal, India. Want to talk about a
+                            role, a project you’re planning, or how I built
+                            something you saw here? I’d love to hear from you.
                         </p>
-                        <p>dhwajsharma2204@gmail.com</p>
+                        <p>
+                            ✉️{" "}
+                            <a href="mailto:dhwajsharma2204@gmail.com">
+                                dhwajsharma2204@gmail.com
+                            </a>
+                        </p>
 
                         <ul>
                             {socials.map(({ id, bg, link, icon, text }) => (

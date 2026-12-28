@@ -52,11 +52,18 @@ const Safari = () => {
 
                     <div className="min-h-0 flex-1 overflow-y-auto">
                         <div className="blog">
-                            <h2>My Developer Blog</h2>
+                            <h2>Research & Certifications</h2>
 
                             <div className="space-y-4">
                                 {blogPosts.map(
-                                    ({ id, image, title, date, link }) => (
+                                    ({
+                                        id,
+                                        image,
+                                        title,
+                                        date,
+                                        link,
+                                        action,
+                                    }) => (
                                         <div key={id} className="blog-post">
                                             <div className="col-span-2">
                                                 {" "}
@@ -65,14 +72,16 @@ const Safari = () => {
                                             <div className="content">
                                                 <h3>{title}</h3>
                                                 <p>{date}</p>
-                                                <a
-                                                    href={link}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                >
-                                                    Read article
-                                                    <MoveRight className="icon-hover" />
-                                                </a>
+                                                {link && (
+                                                    <a
+                                                        href={link}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                    >
+                                                        {action}
+                                                        <MoveRight className="icon-hover" />
+                                                    </a>
+                                                )}
                                             </div>
                                         </div>
                                     ),
