@@ -133,8 +133,8 @@ const techStack = [
         items: ["MSSQL", "MySQL"],
     },
     {
-        category: "Dev Tools",
-        items: ["Git", "GitHub", "Docker"],
+        category: "Delivery",
+        items: ["Git", "GitHub", "Docker", "Linux VPS"],
     },
 ];
 
@@ -237,7 +237,7 @@ const WORK_LOCATION = {
         // ▶ Project 1
         {
             id: 5,
-            name: "Nike Ecommerce Website Application",
+            name: "Friendly Tour and Travels",
             icon: "/images/folder.png",
             kind: "folder",
             position: "top-10 left-5", // icon position inside Finder
@@ -290,7 +290,7 @@ const WORK_LOCATION = {
         // ▶ Project 2
         {
             id: 6,
-            name: "AI Resume Analyzer",
+            name: "ProMoT Dashboard",
             icon: "/images/folder.png",
             kind: "folder",
             position: "top-52 right-80",
@@ -343,7 +343,7 @@ const WORK_LOCATION = {
         // ▶ Project 3
         {
             id: 7,
-            name: "Food Delivery App",
+            name: "Samvaad.AI",
             icon: "/images/folder.png",
             kind: "folder",
             position: "top-10 left-80",
@@ -403,13 +403,28 @@ const ABOUT_LOCATION = {
     kind: "folder",
     children: [
         {
+            id: 4,
+            name: "about-me.txt",
+            icon: "/images/txt.png",
+            kind: "file",
+            fileType: "txt",
+            position: "top-60 left-5",
+            subtitle: "Dhwaj Sharma · Associate Engineer at MPSeDC",
+            image: "/images/Dhwaj.jpg",
+            description: [
+                "I’m Dhwaj Sharma, an Associate Engineer in the Project Management Office at MPSeDC in Bhopal. I track state e-governance projects, review staffing needs and build tools that help teams understand their project data.",
+                "I built an Angular dashboard for colleagues who needed a simpler way to review project information. Outside work, I independently built and deployed a travel booking platform for a client.",
+                "I studied Computer Science with a specialisation in AI and Machine Learning. My final-year project, Samvaad.AI, recognises Indian Sign Language letters through a camera.",
+            ],
+        },
+        {
             id: 1,
             name: "me.png",
             icon: "/images/image.png",
             kind: "file",
             fileType: "img",
             position: "top-10 left-5",
-            imageUrl: "/images/adrian.jpg",
+            imageUrl: "/images/Dhwaj.jpeg",
         },
         {
             id: 2,
@@ -418,7 +433,7 @@ const ABOUT_LOCATION = {
             kind: "file",
             fileType: "img",
             position: "top-28 right-72",
-            imageUrl: "/images/adrian-2.jpg",
+            imageUrl: "/images/Dhwaj-2.jpeg",
         },
         {
             id: 3,
@@ -427,23 +442,7 @@ const ABOUT_LOCATION = {
             kind: "file",
             fileType: "img",
             position: "top-52 left-80",
-            imageUrl: "/images/adrian-3.jpeg",
-        },
-        {
-            id: 4,
-            name: "about-me.txt",
-            icon: "/images/txt.png",
-            kind: "file",
-            fileType: "txt",
-            position: "top-60 left-5",
-            subtitle: "Meet the Developer Behind the Code",
-            image: "/images/adrian.jpg",
-            description: [
-                "Hey! I’m Adrian 👋, a web developer who enjoys building sleek, interactive websites that actually work well.",
-                "I specialize in JavaScript, React, and Next.js—and I love making things feel smooth, fast, and just a little bit delightful.",
-                "I’m big on clean UI, good UX, and writing code that doesn’t need a search party to debug.",
-                "Outside of dev work, you'll find me tweaking layouts at 2AM, sipping overpriced coffee, or impulse-buying gadgets I absolutely convinced myself I needed 😅",
-            ],
+            imageUrl: "/images/Dhwaj-3.jpeg",
         },
     ],
 };

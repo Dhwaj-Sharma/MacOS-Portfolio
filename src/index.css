@@ -32,6 +32,26 @@ body {
         @apply relative w-dvw h-dvh overflow-hidden;
     }
 
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation: none;
+        mix-blend-mode: normal;
+    }
+
+    ::view-transition-group(theme-toggle) {
+        z-index: 1;
+        animation: none;
+    }
+
+    ::view-transition-old(theme-toggle) {
+        display: none;
+    }
+
+    ::view-transition-new(theme-toggle) {
+        animation: none;
+        mix-blend-mode: normal;
+    }
+
     .theme-wave-host {
         @apply absolute inset-0 overflow-hidden pointer-events-none;
     }
@@ -44,7 +64,7 @@ body {
 
     .desktop-wallpaper {
         @apply absolute inset-0 pointer-events-none;
-        background: url("/images/wallpaper.webp") center / cover no-repeat;
+        background: url("/images/wallpaper.avif") center / cover no-repeat;
     }
 
     .glass-surface {
@@ -228,9 +248,11 @@ body {
             }
         }
     }
+
     .e2-morph-btn {
         @apply fixed invisible inline-flex size-6 shrink-0 items-center justify-center rounded-full border-none bg-transparent p-0 cursor-pointer;
         isolation: isolate;
+        view-transition-name: theme-toggle;
         -webkit-tap-highlight-color: transparent;
 
         transition:
@@ -338,8 +360,34 @@ body {
             }
 
             .dock-entry {
-                @apply shrink-0;
+                @apply relative shrink-0;
                 transform-origin: center bottom;
+
+                @media (prefers-reduced-motion: no-preference) {
+                    &[data-bouncing="true"] {
+                        .dock-icon img {
+                            transform-origin: center bottom;
+                            animation: macClassicDouble 900ms linear infinite;
+                        }
+
+                        &::before {
+                            content: "";
+                            @apply absolute bottom-0 left-1/2 h-1.5 w-2/3 rounded-full bg-black/60 blur-[2px] pointer-events-none;
+                            animation: shadowDouble 900ms linear infinite;
+                        }
+                    }
+
+                    &[data-temporary="true"][data-bouncing="true"] {
+                        .dock-icon img,
+                        &::before {
+                            animation-delay: 480ms;
+                        }
+
+                        &::before {
+                            opacity: 0;
+                        }
+                    }
+                }
 
                 &.is-arriving {
                     animation: iconArrive 480ms cubic-bezier(0.22, 1, 0.36, 1)
@@ -425,6 +473,50 @@ body {
                     @apply h-[90%] w-auto max-w-none;
                 }
             }
+        }
+    }
+
+    @keyframes macClassicDouble {
+        0% {
+            transform: translateY(0) scale(1);
+            animation-timing-function: cubic-bezier(0.22, 0.68, 0.36, 1);
+        }
+        22% {
+            transform: translateY(-25px) scale(1.03);
+            animation-timing-function: cubic-bezier(0.55, 0.04, 0.78, 0.56);
+        }
+        46% {
+            transform: translateY(0) scaleX(1.05) scaleY(0.95);
+            animation-timing-function: cubic-bezier(0.22, 0.68, 0.36, 1);
+        }
+        68% {
+            transform: translateY(-17px) scale(1.02);
+            animation-timing-function: cubic-bezier(0.55, 0.04, 0.78, 0.56);
+        }
+        90% {
+            transform: translateY(0) scaleX(1.03) scaleY(0.97);
+            animation-timing-function: ease-out;
+        }
+        100% {
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    @keyframes shadowDouble {
+        0%,
+        46%,
+        90%,
+        100% {
+            opacity: 0.45;
+            transform: translateX(-50%) scale(1.02);
+        }
+        22% {
+            opacity: 0.14;
+            transform: translateX(-50%) scale(0.56);
+        }
+        68% {
+            opacity: 0.2;
+            transform: translateX(-50%) scale(0.68);
         }
     }
 
@@ -1208,7 +1300,7 @@ body {
 
     [data-theme="dark"] {
         .desktop-wallpaper {
-            background-image: url("/images/wallpaper-Dark.webp");
+            background-image: url("/images/wallpaper-Dark.avif");
         }
 
         .desktop-welcome {

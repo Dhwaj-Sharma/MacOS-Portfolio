@@ -7,6 +7,7 @@ const Text = () => {
     const { windows } = useWindowStore();
     const drafts = useRef({});
     const data = windows.txtfile?.data;
+    const preparing = Boolean(windows.txtfile?.launch);
     const editorRef = useRef(null);
     const caretRef = useRef(null);
     const draftKey = data?.draftKey;
@@ -28,6 +29,8 @@ const Text = () => {
             }),
         );
 
+        if (preparing) return;
+
         const frame = requestAnimationFrame(() => {
             editor.focus({ preventScroll: true });
 
@@ -46,7 +49,7 @@ const Text = () => {
         });
 
         return () => cancelAnimationFrame(frame);
-    }, [draftKey, originalDescription]);
+    }, [draftKey, originalDescription, preparing]);
 
     useLayoutEffect(() => {
         const editor = editorRef.current;

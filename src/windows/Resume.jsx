@@ -5,12 +5,16 @@ import { useEffect, useRef, useState } from "react";
 
 const PDF_RENDER_WIDTH = 1152;
 
-const Resume = ({ hasOpened }) => {
+const Resume = ({ onContentReady }) => {
     const contentRef = useRef(null);
     const [pageWidth, setPageWidth] = useState();
 
     const [viewer, setViewer] = useState(null);
     const [status, setStatus] = useState("loading");
+
+    useEffect(() => {
+        onContentReady(status !== "loading");
+    }, [status, onContentReady]);
 
     useEffect(() => {
         let active = true;

@@ -13,16 +13,28 @@ const useWindowStore = create(
                 const win = state.windows[windowKey];
                 if (!win) return; // If windowKey is invalid, do nothing
                 state.requestedWindows[windowKey] = true;
+                if (!win.isOpen) win.launch = "loading";
                 win.isOpen = true;
                 win.isMinimized = false;
                 win.zIndex = state.nextZIndex;
                 win.data = data ?? win.data;
                 state.nextZIndex++;
             }),
+        finishLoading: (windowKey) =>
+            set((state) => {
+                const win = state.windows[windowKey];
+                if (win?.launch === "loading") win.launch = "landing";
+            }),
+        showWindow: (windowKey) =>
+            set((state) => {
+                const win = state.windows[windowKey];
+                if (win?.launch === "landing") win.launch = null;
+            }),
         closeWindow: (windowKey) =>
             set((state) => {
                 const win = state.windows[windowKey];
                 if (!win) return; // If windowKey is invalid, do nothing
+                win.launch = null;
                 win.isOpen = false;
                 win.isMinimized = false;
                 win.isMaximized = false;

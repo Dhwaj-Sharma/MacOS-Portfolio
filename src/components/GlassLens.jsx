@@ -90,6 +90,7 @@ const GlassLens = ({
     pointerRef = surfaceRef,
     filterId,
     resizeDelay = 0,
+    onReady,
     isActive = true,
 }) => {
     const filterRef = useRef(null);
@@ -138,12 +139,35 @@ const GlassLens = ({
             navigator.userAgent,
         );
 
-        if (!nav || !filter || !map || !isChromium) return;
+        if (!nav || !filter || !map || !isChromium) {
+            onReady?.(true);
+            return;
+        }
+
+        let active = true;
+        let firstFrame;
+        let nextFrame;
+        let prepared = false;
+
+        const markReady = () => {
+            if (!active || prepared) return;
+            prepared = true;
+            onReady?.(true);
+        };
 
         const updateLens = () => {
-            if (!buildOpticalLensMap(nav, filter, map)) return;
+            if (!buildOpticalLensMap(nav, filter, map)) {
+                markReady();
+                return;
+            }
 
             nav.style.backdropFilter = `url(#${filterId}) saturate(175%) contrast(104%) brightness(1.02)`;
+
+            if (onReady && !prepared) {
+                const image = new Image();
+                image.src = map.getAttribute("href");
+                image.decode().then(markReady, markReady);
+            }
         };
 
         let resizeTimer;
@@ -153,6 +177,21 @@ const GlassLens = ({
 
             const { offsetWidth, offsetHeight } = nav;
             if (!offsetWidth || !offsetHeight) return;
+
+            if (onReady && !prepared) {
+                if (!firstFrame) {
+                    firstFrame = requestAnimationFrame(() => {
+                        nextFrame = requestAnimationFrame(() => {
+                            firstFrame = null;
+
+                            if (active && nav.offsetWidth && nav.offsetHeight) {
+                                updateLens();
+                            }
+                        });
+                    });
+                }
+                return;
+            }
 
             if (!resizeDelay || !map.getAttribute("href")) {
                 updateLens();
@@ -172,10 +211,13 @@ const GlassLens = ({
 
         return () => {
             clearTimeout(resizeTimer);
+            active = false;
+            cancelAnimationFrame(firstFrame);
+            cancelAnimationFrame(nextFrame);
             observer.disconnect();
             nav.style.removeProperty("backdrop-filter");
         };
-    }, [surfaceRef, filterId, resizeDelay]);
+    }, [surfaceRef, filterId, resizeDelay, onReady]);
 
     return (
         <svg className="pointer-events-none fixed size-0" aria-hidden="true">

@@ -10,7 +10,7 @@ export const easeSilky = (x) => {
     return sine * 0.65 + cubic * 0.35;
 };
 
-export const renderThemeWave = ({ layer, cx, cy, maxR }, progress) => {
+const getWaveStyles = ({ cx, cy, maxR }, progress) => {
     const eased = easeSilky(progress);
     const feather = 260;
     const outer = eased * (maxR + feather + 40);
@@ -20,15 +20,23 @@ export const renderThemeWave = ({ layer, cx, cy, maxR }, progress) => {
         black ${inner.toFixed(1)}px,
         transparent ${outer.toFixed(1)}px)`;
 
-    layer.style.maskImage = mask;
-    layer.style.webkitMaskImage = mask;
-
     const blur = (1 - eased) * 10;
-    layer.style.filter = blur > 0.12 ? `blur(${blur.toFixed(2)}px)` : "none";
-    layer.style.transform = `scale(${1 + (1 - eased) * 0.018})`;
+
+    return {
+        maskImage: mask,
+        filter: blur > 0.12 ? `blur(${blur.toFixed(2)}px)` : "none",
+        transform: `scale(${1 + (1 - eased) * 0.018})`,
+    };
 };
 
-export const createThemeWave = (scene, isDark, button) => {
+export const renderThemeWave = (wave, progress) => {
+    const styles = getWaveStyles(wave, progress);
+
+    Object.assign(wave.layer.style, styles);
+    wave.layer.style.webkitMaskImage = styles.maskImage;
+};
+
+const getWaveBounds = (button) => {
     const { left, top, width, height } = button.getBoundingClientRect();
     const cx = left + width / 2;
     const cy = top + height / 2;
@@ -37,6 +45,28 @@ export const createThemeWave = (scene, isDark, button) => {
         Math.max(cx, window.innerWidth - cx),
         Math.max(cy, window.innerHeight - cy),
     );
+
+    return { cx, cy, maxR };
+};
+
+export const animateWindowWave = (button) => {
+    const bounds = getWaveBounds(button);
+    const { cx, cy } = bounds;
+
+    const frames = Array.from({ length: 81 }, (_, i) => ({
+        ...getWaveStyles(bounds, i / 80),
+        transformOrigin: `${cx}px ${cy}px`,
+    }));
+
+    return document.documentElement.animate(frames, {
+        duration: 640,
+        fill: "both",
+        pseudoElement: "::view-transition-new(root)",
+    });
+};
+
+export const createThemeWave = (scene, isDark, button) => {
+    const { cx, cy, maxR } = getWaveBounds(button);
 
     const layer = document.createElement("div");
     const theme = isDark ? "dark" : "light";
@@ -47,7 +77,11 @@ export const createThemeWave = (scene, isDark, button) => {
 
     Array.from(scene.children).forEach((child) => {
         if (!child.matches(".desktop-scene, .glass-window")) return;
-        if (child.style.display === "none") return;
+        if (
+            child.style.display === "none" ||
+            child.style.visibility === "hidden"
+        )
+            return;
 
         const copy = child.cloneNode(true);
 

@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { Tooltip } from "react-tooltip";
 import gsap from "gsap";
 import { dockApps } from "#constants";
@@ -137,6 +137,51 @@ const Dock = () => {
         };
     }, []);
 
+    useLayoutEffect(() => {
+        let active = true;
+
+        for (const [id, win] of Object.entries(windows)) {
+            if (win.launch !== "landing") continue;
+
+            const icon = dockRef.current.querySelector(
+                `[data-app="${id}"] img`,
+            );
+            const hop = icon
+                ?.getAnimations()
+                .find(
+                    (animation) =>
+                        animation.animationName === "macClassicDouble",
+                );
+
+            const show = () => {
+                if (active) useWindowStore.getState().showWindow(id);
+            };
+
+            if (
+                !hop ||
+                !icon.offsetWidth ||
+                hop.currentTime <= hop.effect.getTiming().delay
+            ) {
+                show();
+                continue;
+            }
+
+            const { delay, duration } = hop.effect.getTiming();
+            const cycle = (hop.currentTime - delay) / duration;
+            const landing = cycle % 1 < 0.46 ? 0.46 : 1;
+
+            hop.effect.updateTiming({
+                iterations: Math.floor(cycle) + landing,
+            });
+
+            hop.finished.then(show, show);
+        }
+
+        return () => {
+            active = false;
+        };
+    }, [windows]);
+
     const toggleApp = (app) => {
         if (!app.canOpen) return;
 
@@ -185,6 +230,8 @@ const Dock = () => {
                         >
                             <div
                                 className="dock-entry"
+                                data-bouncing={Boolean(windows[id]?.launch)}
+                                data-temporary={Boolean(showWhenOpen)}
                                 onAnimationEnd={(event) => {
                                     if (event.target !== event.currentTarget)
                                         return;

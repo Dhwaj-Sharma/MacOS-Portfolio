@@ -17,7 +17,12 @@ const resizeHandles = [
 
 const windowWrapper = (Component, windowKey) => {
     const Wrapped = (props) => {
-        const { focusWindow, windows } = useWindowStore();
+        const { focusWindow, finishLoading, windows } = useWindowStore();
+        const { launch, data } = windows[windowKey];
+        const [glassReady, setGlassReady] = useState(false);
+        const [contentReady, setContentReady] = useState(
+            windowKey !== "resume",
+        );
         const { isOpen, isMinimized, isMaximized, zIndex } = windows[windowKey];
         const ref = useRef(null);
         const glassRef = useRef(null);
@@ -85,8 +90,26 @@ const windowWrapper = (Component, windowKey) => {
         };
 
         useLayoutEffect(() => {
+            if (!isOpen || launch !== "loading" || !glassReady || !contentReady)
+                return;
+
+            let active = true;
+            const images = Array.from(uiRef.current.querySelectorAll("img"));
+
+            Promise.allSettled(images.map((image) => image.decode())).then(
+                () => {
+                    if (active) finishLoading(windowKey);
+                },
+            );
+
+            return () => {
+                active = false;
+            };
+        }, [isOpen, launch, glassReady, contentReady, data, finishLoading]);
+
+        useLayoutEffect(() => {
             const el = ref.current;
-            if (!el || !isOpen) return;
+            if (!el || !isOpen || launch) return;
 
             el.style.display = "block";
 
@@ -101,8 +124,11 @@ const windowWrapper = (Component, windowKey) => {
                 },
             );
 
-            return () => animation.kill();
-        }, [isOpen]);
+            return () => {
+                animation.kill();
+                gsap.set(el, { scale: 1 });
+            };
+        }, [isOpen, launch]);
 
         useLayoutEffect(() => {
             const el = ref.current;
@@ -130,6 +156,10 @@ const windowWrapper = (Component, windowKey) => {
             const el = ref.current;
             if (!el) return;
             el.style.display = isOpen && !isMinimized ? "block" : "none";
+            if (!isOpen) {
+                setGlassReady(false);
+                setHasOpened(false);
+            }
         }, [isOpen, isMinimized]);
 
         useLayoutEffect(() => {
@@ -181,7 +211,8 @@ const windowWrapper = (Component, windowKey) => {
                 id={windowKey}
                 ref={ref}
                 onPointerDownCapture={() => focusWindow(windowKey)}
-                style={{ zIndex }}
+                inert={Boolean(launch)}
+                style={{ zIndex, visibility: launch ? "hidden" : undefined }}
                 className={`absolute glass-window window-${windowKey}`}
             >
                 <div
@@ -193,7 +224,11 @@ const windowWrapper = (Component, windowKey) => {
                 </div>
 
                 <div ref={uiRef} className="win-ui-surface">
-                    <Component {...props} hasOpened={hasOpened} />
+                    <Component
+                        {...props}
+                        hasOpened={hasOpened}
+                        onContentReady={setContentReady}
+                    />
                 </div>
 
                 <GlassLens
@@ -201,6 +236,7 @@ const windowWrapper = (Component, windowKey) => {
                     pointerRef={uiRef}
                     filterId={`${windowKey}-liquid-lens`}
                     resizeDelay={80}
+                    onReady={isOpen ? setGlassReady : undefined}
                     isActive={isOpen && !isMinimized}
                 />
                 {!isMaximized &&
